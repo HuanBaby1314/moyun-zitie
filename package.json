@@ -1,0 +1,23 @@
+{
+  "name": "zitie-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "汉字字帖生成器 - 拼音、注音、笔顺描红字帖",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "pinyin-pro": "^3.29.5"
+  }
+}

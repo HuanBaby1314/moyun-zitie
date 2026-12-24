@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨韵字帖 · 反馈管理</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f6f8; color: #222; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #888; margin: 0 0 22px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+  .login { max-width: 360px; margin: 12vh auto; text-align: center; }
+  .login input { width: 100%; padding: 11px 12px; border: 1px solid #d7dbe0; border-radius: 9px; font-size: 14px; margin: 14px 0; }
+  .btn { border: 0; border-radius: 9px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: #b23a2e; color: #fff; width: 100%; }
+  .btn-ghost { background: #f0f1f3; color: #444; }
+  .btn-danger { background: #fdecea; color: #b23a2e; }
+  .err { color: #c0392b; font-size: 13px; min-height: 18px; }
+  .bar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .bar .stat { font-size: 13px; color: #666; margin-right: auto; }
+  .item { border: 1px solid #eee; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .item .top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 600; }
+  .tag.wish { background: #fdecea; color: #b23a2e; }
+  .tag.suggestion { background: #eaf4ec; color: #3a7d44; }
+  .tag.sent { background: #eef1f5; color: #7a869a; }
+  .time { font-size: 12px; color: #999; margin-left: auto; }
+  .content { font-size: 15px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .meta { font-size: 12px; color: #999; margin-top: 8px; }
+  .del { font-size: 12px; color: #c0392b; background: transparent; border: 0; cursor: pointer; float: right; }
+  .empty { text-align: center; color: #aaa; padding: 60px 0; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="loginView" class="wrap">
+  <div class="card login">
+    <h1>墨韵字帖 · 反馈管理</h1>
+    <p class="sub">请输入管理密码</p>
+    <input type="password" id="pwd" placeholder="管理密码" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button class="btn btn-primary" id="loginBtn">登录</button>
+  </div>
+</div>
+
+<div id="mainView" class="wrap hidden">
+  <h1>用户反馈与功能许愿</h1>
+  <p class="sub">每天 20:00 自动将新反馈汇总发送到作者邮箱</p>
+  <div class="bar">
+    <span class="stat" id="stat">加载中…</span>
+    <button class="btn btn-ghost" id="refreshBtn">刷新</button>
+    <button class="btn btn-danger" id="clearBtn">清空全部</button>
+    <button class="btn btn-ghost" id="logoutBtn">退出</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+(function(){
+  var TOKEN_KEY = 'moyun_fb_token';
+  var token = sessionStorage.getItem(TOKEN_KEY) || '';
+  var $ = function(s){ return document.querySelector(s); };
+
+  function api(path, opts){
+    opts = opts || {};
+    opts.headers = opts.headers || {};
+    opts.headers['Content-Type'] = 'application/json';
+    if (token) opts.headers['X-Feedback-Token'] = token;
+    return fetch('/api/feedback/' + path, opts).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, data: d }; });
+    });
+  }
+
+  function showLogin(){
+    $('#loginView').classList.remove('hidden');
+    $('#mainView').classList.add('hidden');
+  }
+  function showMain(){
+    $('#loginView').classList.add('hidden');
+    $('#mainView').classList.remove('hidden');
+    load();
+  }
+
+  $('#loginBtn').addEventListener('click', function(){
+    var pwd = $('#pwd').value;
+    $('#loginErr').textContent = '';
+    api('login', { method: 'POST', body: JSON.stringify({ password: pwd }) })
+      .then(function(res){
+        if (res.status === 200 && res.data.ok){
+          token = res.data.token;
+          sessionStorage.setItem(TOKEN_KEY, token);
+          $('#pwd').value = '';
+          showMain();
+        } else {
+          $('#loginErr').textContent = res.data.error || '登录失败';
+        }
+      }).catch(function(){ $('#loginErr').textContent = '网络错误'; });
+  });
+  $('#pwd').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('#loginBtn').click(); });
+
+  $('#logoutBtn').addEventListener('click', function(){
+    token = ''; sessionStorage.removeItem(TOKEN_KEY); showLogin();
+  });
+  $('#refreshBtn').addEventListener('click', load);
+
+  $('#clearBtn').addEventListener('click', function(){
+    if (!confirm('确定清空全部反馈？此操作不可恢复。')) return;
+    api('clear?token=' + encodeURIComponent(token), { method: 'POST', body: '{}' })
+      .then(function(res){
+        if (res.status === 200 && res.data.ok){ load(); }
+        else if (res.status === 401){ token=''; sessionStorage.removeItem(TOKEN_KEY); showLogin(); }
+        else alert('清空失败');
+      });
+  });
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function load(){
+    api('list?token=' + encodeURIComponent(token)).then(function(res){
+      if (res.status === 401){ token=''; sessionStorage.removeItem(TOKEN_KEY); showLogin(); return; }
+      if (!res.data.ok) return;
+      var items = res.data.items || [];
+      var sug = items.filter(function(x){ return x.type === 'suggestion'; }).length;
+      var wish = items.length - sug;
+      $('#stat').textContent = '共 ' + items.length + ' 条（建议 ' + sug + ' / 许愿 ' + wish + '）';
+      if (!items.length){
+        $('#list').innerHTML = '<div class="empty">暂无反馈</div>';
+        return;
+      }
+      $('#list').innerHTML = items.map(function(x){
+        var isWish = x.type === 'wish';
+        var sent = (x.status === 'sent');
+        return '<div class="item">' +
+          '<div class="top">' +
+            '<span class="tag ' + (isWish?'wish':'suggestion') + '">' + (isWish?'✨ 许愿':'📝 建议') + '</span>' +
+            (sent ? '<span class="tag sent">已发送</span>' : '') +
+            '<span class="time">' + esc(x.time) + '</span>' +
+          '</div>' +
+          '<div class="content">' + esc(x.content) + '</div>' +
+          '<div class="meta">联系方式：' + esc(x.contact || '未留') + ' · IP：' + esc(x.ip) + '</div>' +
+          '<button class="del" data-id="' + esc(x.id) + '">删除</button>' +
+        '</div>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('.del'), function(btn){
+        btn.addEventListener('click', function(){
+          var id = btn.getAttribute('data-id');
+          if (!confirm('删除这条反馈？')) return;
+          api('delete?token=' + encodeURIComponent(token), { method:'POST', body: JSON.stringify({ id: id }) })
+            .then(function(res){
+              if (res.status === 200 && res.data.ok) load();
+              else if (res.status === 401){ token=''; sessionStorage.removeItem(TOKEN_KEY); showLogin(); }
+            });
+        });
+      });
+    }).catch(function(){ $('#stat').textContent = '加载失败，请刷新'; });
+  }
+
+  if (token) showMain(); else showLogin();
+})();
+</script>
+</body>
+</html>

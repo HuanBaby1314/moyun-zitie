@@ -1,0 +1,41 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-*/
+*.zip
+
+# 本地会话、凭据与用户数据（严禁提交）
+panel-session.json
+site-root-path.txt
+mp-img-urls*.json
+server/config.json
+server/data/
+*.log
+
+# 收款码 / 红包码 / 商家小程序码：部署时单独放入，不进公开仓库
+public/reward/
+public/ad/print-ad.jpg
+
+# 浏览器调试 profile、工作区与临时目录
+.deploy-edge*/
+.edge-*/
+.workbuddy/
+backup-proxy/
+ga-test/
+qrwork/
+article-images/
+research/
+风格参考/
+
+# 根目录调试脚本、截图、PDF、临时文档（非应用本体）
+/*.png
+/*.jpg
+/*.jpeg
+/*.pdf
+/*.mjs
+/*.sh
+/*.miora
+/*.txt
+/*.md
+!build-collection-data.mjs
+!README.md

@@ -1,0 +1,28 @@
+{
+  "name": "墨韵字帖 · 汉字字帖生成器",
+  "short_name": "墨韵字帖",
+  "description": "免费在线汉字字帖生成器：拼音、注音、笔顺、描红标注，田字格/米字格，一键导出 A4 PDF、PNG 或打印。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f1e6",
+  "theme_color": "#b23a2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

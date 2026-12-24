@@ -1,0 +1,13 @@
+# 墨韵字帖 · robots.txt
+# 全部公开页面允许抓取；静态资源不屏蔽，便于搜索引擎正确渲染页面。
+
+User-agent: *
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://zt.tuzitv.asia/sitemap.xml

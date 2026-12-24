@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨韵字帖 · 免费在线字帖生成器 - 拼音/田字格/描红字帖打印</title>
+  <meta name="description" content="墨韵字帖是免费的在线汉字字帖生成器：输入文字自动标注拼音、注音、笔画数与笔顺，支持田字格、米字格、方格与灰色描红、空心轮廓，一键导出 A4 PDF、PNG 或直接打印，无需注册登录。" />
+  <meta name="keywords" content="字帖生成器,在线字帖,汉字字帖,拼音字帖,田字格字帖,米字格字帖,描红字帖,笔顺学习,字帖打印,字帖PDF,免费字帖" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="Jack Huan" />
+  <meta name="theme-color" content="#b23a2e" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <link rel="canonical" href="https://zt.tuzitv.asia/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta property="og:site_name" content="墨韵字帖" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="墨韵字帖 · 免费在线汉字字帖生成器" />
+  <meta property="og:description" content="输入文字即可生成拼音、笔顺、描红字帖，支持田字格/米字格，导出 A4 PDF 或直接打印。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zt.tuzitv.asia/" />
+  <meta property="og:image" content="https://zt.tuzitv.asia/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="墨韵字帖 · 免费在线汉字字帖生成器" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="墨韵字帖 · 免费在线汉字字帖生成器" />
+  <meta name="twitter:description" content="输入文字即可生成拼音、笔顺、描红字帖，支持田字格/米字格，导出 A4 PDF 或直接打印。" />
+  <meta name="twitter:image" content="https://zt.tuzitv.asia/og-image.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    /* 站内导航与广告位（工具页内嵌样式） */
+    .zt-ad-block .zt-ad-body { display: flex; justify-content: center; min-height: 0; }
+    .zt-links-block .block-head { margin-bottom: 8px; }
+    .zt-links-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.75; color: #6b7280; }
+    .zt-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .zt-links a { color: #4b5563; font-size: 13px; text-decoration: none; }
+    .zt-links a:hover { color: var(--brand); }
+    .zt-links-copy { margin-top: 10px; font-size: 11px; line-height: 1.8; color: #9aa3af; }
+    .zt-links-copy a { color: #9aa3af; text-decoration: none; }
+    .zt-links-copy a:hover { color: var(--brand); }
+    .noscript-note { margin: 12px; padding: 12px 16px; border-radius: 10px; background: #fff3f1; border: 1px solid #f0c9c2; color: #8a2a20; font-size: 14px; line-height: 1.7; }
+    .noscript-note a { color: #b23a2e; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://zt.tuzitv.asia/#website",
+        "url": "https://zt.tuzitv.asia/",
+        "name": "墨韵字帖",
+        "alternateName": ["墨韵字帖生成器", "墨韵在线字帖"],
+        "description": "免费在线汉字字帖生成器，支持拼音、注音、笔画数、笔顺标注与田字格、米字格、描红字帖生成，可导出 A4 PDF、PNG 或直接打印。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://zt.tuzitv.asia/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://zt.tuzitv.asia/#organization",
+        "name": "墨韵字帖",
+        "url": "https://zt.tuzitv.asia/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://zt.tuzitv.asia/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "founder": { "@id": "https://zt.tuzitv.asia/#author" },
+        "sameAs": ["https://github.com/HuanBaby1314", "https://tuzitv.asia/"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://zt.tuzitv.asia/#app",
+        "name": "墨韵字帖",
+        "url": "https://zt.tuzitv.asia/",
+        "description": "免费在线汉字字帖生成器：输入文字自动标注拼音、注音、笔画数与笔顺，支持田字格、米字格、方格与灰色描红、空心轮廓，一键导出 A4 PDF、PNG 或直接打印。",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "字帖生成器",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "支持 JavaScript 的现代浏览器（Chrome、Edge、Safari、Firefox）",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": [
+          "拼音、注音符号、笔画数、序号标注",
+          "田字格、米字格、方格、无格样式",
+          "灰色描红、空心轮廓、空白格三种描红模式",
+          "每日一练（普通版 / 笔顺版）",
+          "笔顺动态演示与逐笔描红",
+          "一到六年级分级合集 175 份素材",
+          "导出 A4 PDF、PNG 长图或直接打印",
+          "纯浏览器本地处理，无需注册登录"
+        ],
+        "screenshot": "https://zt.tuzitv.asia/og-image.png",
+        "isPartOf": { "@id": "https://zt.tuzitv.asia/#website" },
+        "publisher": { "@id": "https://zt.tuzitv.asia/#organization" },
+        "author": { "@id": "https://zt.tuzitv.asia/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zt.tuzitv.asia/#author",
+        "name": "Jack Huan",
+        "url": "https://github.com/HuanBaby1314"
+      }
+    ]
+  }
+  </script>
+  <!-- 百度统计 -->
+  <script>
+    var _hmt = _hmt || [];
+    (function () {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?fde9951dd5b663bb6168c9d37cb43ffe";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-note">墨韵字帖是在线汉字字帖生成器，需要启用 JavaScript 才能生成和导出字帖。你仍可阅读 <a href="./guide.html">使用教程</a>、<a href="./about.html">关于我们</a> 和 <a href="./privacy.html">隐私政策</a>。</div>
+  </noscript>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal">墨</div>
+        <div class="brand-text">
+          <h1>墨韵字帖</h1>
+          <p>拼音 · 注音 · 笔顺 · 描红 一键生成</p>
+        </div>
+      </div>
+      <button id="btn-nav-toggle" class="nav-toggle" aria-label="展开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-actions">
+        <button id="btn-print" class="btn btn-ghost"><span class="ico">⎙</span><span class="btn-label"> 打印</span></button>
+        <button id="btn-png" class="btn btn-ghost"><span class="ico">▣</span><span class="btn-label"> 导出图片</span></button>
+        <button id="btn-pdf" class="btn btn-primary"><span class="ico">↓</span><span class="btn-label"> 导出 PDF</span></button>
+      </div>
+    </header>
+
+    <!-- 移动端：编辑 / 预览 视图切换 -->
+    <div class="mobile-viewbar">
+      <button class="mv-btn active" data-view="edit">✎ 编辑</button>
+      <button class="mv-btn" data-view="preview">▤ 预览</button>
+    </div>
+
+    <div class="workspace">
+      <!-- 左侧控制面板 -->
+      <aside class="panel">
+        <div class="panel-scroll">
+          <!-- 文本输入 -->
+          <section class="block">
+            <div class="block-head">
+              <h2>① 输入文字</h2>
+              <span id="char-count" class="counter">0 字</span>
+            </div>
+            <textarea id="text-input" placeholder="在这里输入或粘贴任意文字，例如：&#10;床前明月光，疑是地上霜。&#10;举头望明月，低头思故乡。" spellcheck="false">床前明月光，疑是地上霜。
+举头望明月，低头思故乡。</textarea>
+            <div class="input-tools">
+              <button id="btn-clear" class="link-btn">清空</button>
+              <button id="btn-sample" class="link-btn">换一首古诗</button>
+              <label class="upload-btn link-btn">导入 TXT<input type="file" id="file-input" accept=".txt,text/plain" hidden></label>
+              <button id="btn-text-history" class="link-btn hist-toggle" aria-expanded="false">历史记录</button>
+            </div>
+            <div class="hist-panel" id="text-history-panel" hidden>
+              <div class="hist-head"><span>最近输入（自动保存在本机浏览器）</span><button type="button" class="hist-clear" data-hist-clear="text">清空</button></div>
+              <div class="hist-list" data-hist-list="text"></div>
+            </div>
+          </section>
+
+          <!-- 标注设置 -->
+          <section class="block">
+            <div class="block-head"><h2>② 标注内容</h2></div>
+            <div class="option-grid">
+              <label class="opt">
+                <input type="checkbox" id="opt-pinyin" checked>
+                <span class="opt-box"></span>
+                <span class="opt-label">拼音标注</span>
+              </label>
+              <label class="opt">
+                <input type="checkbox" id="opt-zhuyin">
+                <span class="opt-box"></span>
+                <span class="opt-label">注音符号</span>
+              </label>
+              <label class="opt">
+                <input type="checkbox" id="opt-strokes">
+                <span class="opt-box"></span>
+                <span class="opt-label">笔画数</span>
+              </label>
+              <label class="opt">
+                <input type="checkbox" id="opt-index" checked>
+                <span class="opt-box"></span>
+                <span class="opt-label">序号</span>
+              </label>
+              <label class="opt">
+                <input type="checkbox" id="opt-pinyin-line" checked>
+                <span class="opt-box"></span>
+                <span class="opt-label">拼音四线格</span>
+              </label>
+              <label class="opt">
+                <input type="checkbox" id="opt-punct-cell" checked>
+                <span class="opt-box"></span>
+                <span class="opt-label">标点占格</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 字帖样式 -->
+          <section class="block">
+            <div class="block-head"><h2>③ 字帖样式</h2></div>
+
+            <div class="field">
+              <label>格子样式</label>
+              <div class="seg" id="grid-style">
+                <button data-value="tian" class="active">田字格</button>
+                <button data-value="mi">米字格</button>
+                <button data-value="square">方格</button>
+                <button data-value="none">无格</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>描红模式</label>
+              <div class="seg" id="trace-mode">
+                <button data-value="gray" class="active">灰色描红</button>
+                <button data-value="outline">空心轮廓</button>
+                <button data-value="none">空白格</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>墨水颜色</label>
+              <div class="color-row">
+                <button class="color-dot active" data-color="#b9b9b9" style="--c:#b9b9b9" title="浅灰"></button>
+                <button class="color-dot" data-color="#9aa7b5" style="--c:#9aa7b5" title="淡蓝"></button>
+                <button class="color-dot" data-color="#c4a484" style="--c:#c4a484" title="淡棕"></button>
+                <button class="color-dot" data-color="#d98b8b" style="--c:#d98b8b" title="淡红"></button>
+                <input type="color" id="ink-custom" value="#b9b9b9" title="自定义">
+              </div>
+            </div>
+
+            <div class="field">
+              <label>每格大小 <b id="cell-size-val">22</b> mm</label>
+              <input type="range" id="cell-size" min="14" max="34" step="1" value="22">
+            </div>
+
+            <div class="field">
+              <label>每行字数 <b id="cols-val">8</b></label>
+              <input type="range" id="cols" min="3" max="14" step="1" value="8">
+            </div>
+
+            <div class="field">
+              <label>标题</label>
+              <input type="text" id="sheet-title" class="text-field" value="汉字描红练习" maxlength="30">
+            </div>
+          </section>
+
+          <!-- 自定义词库 -->
+          <section class="block">
+            <div class="block-head">
+              <h2>④ 自定义词库</h2>
+              <span class="hint" title="用于纠正多音字。每行一条：词语 拼音(空格分隔)">?</span>
+            </div>
+            <textarea id="dict-input" class="dict-input" placeholder="重庆 chong2 qing4&#10;银行 yin2 hang2" spellcheck="false"></textarea>
+            <p class="field-note">多音字读不准时，在此添加词条覆盖默认读音。</p>
+          </section>
+
+          <!-- 打印服务推荐：与「打印 / 导出」意图相邻，不进入 A4 页面 -->
+          <section class="block print-ad-block">
+            <div class="block-head"><h2>⑤ 字帖打印</h2><span class="counter">推荐</span></div>
+            <div class="print-ad" id="print-ad" role="button" tabindex="0" aria-label="查看线上打印优惠海报" title="点击查看大图扫码">
+              <img class="print-ad-thumb" src="/ad/print-ad.jpg" alt="云上印 · 线上打印 5 分每页">
+              <div class="print-ad-info">
+                <span class="print-ad-badge">打印推荐</span>
+                <strong>线上打印 5 分/页</strong>
+                <span class="print-ad-sub">满 4.9 元包邮 · 当天发货</span>
+                <span class="print-ad-cta">扫码下单 →</span>
+              </div>
+            </div>
+            <p class="field-note">彩印黑白同价，生成的字帖可直接下单打印。</p>
+          </section>
+
+          <!-- 百度联盟广告位：在 /site-config.js 填好 cproId 并启用后自动显示 -->
+          <section class="block zt-ad-block" data-ad-slot="panel" data-ad-size="300,250" hidden>
+            <div class="block-head"><h2>广告</h2></div>
+            <div class="zt-ad-body" data-ad-holder></div>
+          </section>
+
+          <!-- 站内导航与备案信息 -->
+          <section class="block zt-links-block">
+            <div class="block-head"><h2>关于本站</h2></div>
+            <p class="zt-links-desc">墨韵字帖是免费的在线汉字字帖生成器：输入文字即可生成带拼音、注音、笔画数与笔顺的田字格、米字格描红字帖，支持导出 A4 PDF、PNG 或直接打印。</p>
+            <nav class="zt-links" aria-label="站内链接">
+              <a href="./guide.html">使用教程</a>
+              <a href="./privacy.html">隐私政策</a>
+              <a href="./about.html">关于我们</a>
+            </nav>
+            <p class="zt-links-copy">© 2026 墨韵字帖 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">皖ICP备2026038841号-1</a></p>
+          </section>
+        </div>
+      </aside>
+
+      <!-- 右侧预览 -->
+      <main class="preview">
+        <div class="preview-bar">
+          <div class="preview-tabs">
+            <button class="tab active" data-mode="live">实时预览</button>
+            <button class="tab" data-mode="daily">每日一练</button>
+            <button class="tab" data-mode="stroke">笔顺学习</button>
+            <button class="tab" data-mode="collection">分级合集</button>
+          </div>
+          <span id="page-info" class="page-info">共 1 页</span>
+        </div>
+
+        <!-- 字帖预览区 -->
+        <div id="sheet-view" class="sheet-view">
+          <div id="pages" class="pages"></div>
+        </div>
+
+        <!-- 每日一练区 -->
+        <div id="daily-view" class="daily-view" hidden>
+          <div class="daily-intro">
+            <h3>每日一练</h3>
+            <p>普通版：每个字占一行，深色范字 → 淡色描红 → 空格临摹，一页两栏。笔顺版：每个字独占一行（首格完整范字，后逐笔累加），行内写不完则顺延到下一行，写完剩余格留空，下一个字另起一行；整页单栏，可直接打印。</p>
+            <div class="daily-version-bar">
+              <div class="seg" id="daily-version">
+                <button data-value="normal" class="active">普通版</button>
+                <button data-value="strokes">笔顺版（逐笔累加）</button>
+              </div>
+              <label class="dv-field" id="dv-cols-field" hidden>每行格数
+                <input type="number" id="daily-stroke-cols" min="3" max="16" step="1" value="10">
+              </label>
+              <span class="dv-note" id="dv-note"></span>
+            </div>
+          </div>
+          <div id="daily-pages" class="pages"></div>
+        </div>
+
+        <!-- 笔顺学习区 -->
+        <div id="stroke-view" class="stroke-view" hidden>
+          <div class="stroke-intro">
+            <h3>笔顺分解演示</h3>
+            <p>虚线箭头表示每一笔的书写方向与起笔位置。可输入多个汉字同时演示，每个字独立播放；也可以点击字帖中的汉字单独查看。</p>
+            <div class="stroke-query">
+              <textarea id="stroke-char-input" placeholder="输入汉字（可多字）" rows="1" spellcheck="false">永</textarea>
+              <button id="btn-stroke-query" class="btn btn-primary btn-sm">演示笔顺</button>
+              <button id="btn-stroke-playall" class="btn btn-ghost btn-sm">▶ 依次播放全部</button>
+              <button type="button" id="btn-stroke-history" class="btn btn-ghost btn-sm hist-toggle" aria-expanded="false">历史</button>
+            </div>
+            <div class="hist-panel" id="stroke-history-panel" hidden>
+              <div class="hist-head"><span>最近演示（自动保存在本机浏览器）</span><button type="button" class="hist-clear" data-hist-clear="stroke">清空</button></div>
+              <div class="hist-list" data-hist-list="stroke"></div>
+            </div>
+            <div class="display-toggles">
+              <label class="arrow-switch"><input type="checkbox" class="dash-toggle" checked><span class="opt-box"></span><span>方向虚线</span></label>
+              <label class="arrow-switch"><input type="checkbox" class="number-toggle" checked><span class="opt-box"></span><span>笔顺序号</span></label>
+            </div>
+          </div>
+          <div id="stroke-grid" class="stroke-grid"></div>
+        </div>
+
+        <!-- 分级合集：一到六年级，拼音/部首/汉字/古诗/文章/故事 -->
+        <div id="collection-view" class="collection-view" hidden>
+          <div class="collection-bar">
+            <div class="cb-row">
+              <span class="cb-label">年级</span>
+              <div id="collection-grades" class="cg-seg"></div>
+              <button id="cb-toggle" class="cb-toggle" aria-expanded="false">筛选 ⌄</button>
+            </div>
+            <div class="cb-row">
+              <span class="cb-label">类别</span>
+              <div id="collection-cats" class="cc-chips"></div>
+            </div>
+            <div class="cb-row cb-actions">
+              <span id="collection-stat" class="cb-stat"></span>
+              <span class="cb-hint">打印 / 导出在右上角菜单</span>
+              <button id="collection-all" class="btn btn-ghost btn-sm">全选</button>
+              <button id="collection-none" class="btn btn-ghost btn-sm">清空</button>
+            </div>
+          </div>
+          <div class="collection-layout">
+            <aside class="collection-side">
+              <div class="cs-head">合集目录 <span>默认全选</span></div>
+              <div id="collection-list" class="ci-list"></div>
+              <div id="collection-source" class="cs-source"></div>
+            </aside>
+            <div class="collection-preview">
+              <div class="cp-zoom" id="cp-zoom">
+                <span class="cp-zoom-label">预览</span>
+                <button data-zoom="fit" class="active">适应</button>
+                <button data-zoom="0.75">75%</button>
+                <button data-zoom="1">100%</button>
+              </div>
+              <div id="collection-pages" class="pages"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 笔顺弹窗 -->
+  <div id="stroke-modal" class="modal" hidden>
+    <div class="modal-mask" data-close="1"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="1">×</button>
+      <div class="modal-title"><span id="modal-char">永</span> · 笔顺分解</div>
+      <div id="modal-writer" class="modal-writer"></div>
+      <div class="modal-meta"><span id="modal-pinyin">yǒng</span> · 共 <b id="modal-count">5</b> 画</div>
+      <div class="modal-controls">
+        <button id="btn-modal-animate" class="btn btn-primary btn-sm">▶ 播放笔顺</button>
+        <button id="btn-modal-quiz" class="btn btn-ghost btn-sm">✎ 描红练习</button>
+      </div>
+      <div class="display-toggles">
+        <label class="arrow-switch"><input type="checkbox" class="dash-toggle" checked><span class="opt-box"></span><span>方向虚线</span></label>
+        <label class="arrow-switch"><input type="checkbox" class="number-toggle" checked><span class="opt-box"></span><span>笔顺序号</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮赞赏（默认同时展示两张码） -->
+  <button class="print-ad-fab" id="print-ad-fab" title="字帖线上打印 5 分/页">
+    <span class="print-ad-fab-ico">⎙</span><span>字帖打印 5 分/页</span>
+  </button>
+  <!-- 右下角悬浮工具组：反馈（建议 / 许愿）+ 赞赏，默认收起为一个小钮 -->
+  <div class="float-dock" id="float-dock">
+    <div class="fd-menu" id="fd-menu" hidden>
+      <button class="fd-item" data-act="redpacket" title="扫码领支付宝红包"><span class="fd-ico">🧧</span><span class="fd-txt">领红包</span></button>
+      <button class="fd-item" data-act="suggest" title="用户建议"><span class="fd-ico">✎</span><span class="fd-txt">提建议</span></button>
+      <button class="fd-item" data-act="wish" title="许愿新功能"><span class="fd-ico">★</span><span class="fd-txt">许愿</span></button>
+      <button class="fd-item" data-act="coffee" title="请作者喝咖啡"><span class="fd-ico">☕</span><span class="fd-txt">咖啡</span></button>
+    </div>
+    <button class="fd-toggle" id="fd-toggle" aria-expanded="false" aria-label="领红包 · 建议 · 许愿 · 赞赏" title="领红包 · 建议 · 许愿 · 赞赏">
+      <span class="fd-toggle-ico">✉</span>
+    </button>
+  </div>
+  <div class="reward-pop" id="reward-pop" hidden>
+    <div class="reward-pop-head">
+      <span>☕ 请作者喝杯咖啡</span>
+      <button class="reward-close" id="reward-close" aria-label="收起">×</button>
+    </div>
+    <div class="reward-pop-body">
+      <div class="reward-item" data-pay="alipay">
+        <img class="reward-qr" src="/reward/alipay-card.png" alt="支付宝赞赏码（点击放大）" title="点击放大扫码">
+        <span class="reward-label">请作者 · 支付宝</span>
+      </div>
+      <div class="reward-item" data-pay="wechat">
+        <img class="reward-qr" src="/reward/wechat-card.png" alt="微信赞赏码（点击放大）" title="点击放大扫码">
+        <span class="reward-label">咖啡 · 微信</span>
+      </div>
+    </div>
+    <div class="reward-tip">点击二维码放大扫码</div>
+  </div>
+
+  <!-- 赞赏码放大查看 -->
+  <div id="reward-lightbox" class="reward-lightbox" hidden>
+    <div class="reward-lightbox-mask" data-reward-close="1"></div>
+    <div class="reward-lightbox-card">
+      <button class="reward-lightbox-close" data-reward-close="1" aria-label="关闭">×</button>
+      <img id="reward-lightbox-img" src="/reward/alipay-card.png" alt="赞赏码大图">
+      <p id="reward-lightbox-tip">打开支付宝扫一扫</p>
+    </div>
+  </div>
+
+  <!-- 用户建议 / 功能许愿 弹窗 -->
+  <div id="feedback-modal" class="fb-modal" hidden>
+    <div class="fb-mask" data-fb-close="1"></div>
+    <div class="fb-card" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+      <button class="fb-close" data-fb-close="1" aria-label="关闭">×</button>
+      <h3 id="fb-title">写下你的想法</h3>
+      <p id="fb-subtitle" class="fb-subtitle">你的每一条反馈都会被认真阅读</p>
+      <div class="fb-tabs">
+        <button type="button" class="fb-tab active" data-ftype="suggestion">📝 用户建议</button>
+        <button type="button" class="fb-tab" data-ftype="wish">✨ 许愿新功能</button>
+      </div>
+      <textarea id="fb-content" class="fb-content" maxlength="2000" rows="6" placeholder="说说你的建议，或你希望增加的功能…"></textarea>
+      <div class="fb-row">
+        <input id="fb-contact" class="fb-contact" maxlength="200" placeholder="联系方式（选填，QQ/邮箱/微信）" />
+        <span id="fb-count" class="fb-count">0 / 2000</span>
+      </div>
+      <div id="fb-error" class="fb-error"></div>
+      <button type="button" id="fb-submit" class="fb-submit">提交反馈</button>
+      <div class="fb-reward">
+        <div class="fb-reward-title"><span class="fb-reward-ico">☕</span> 喜欢这个工具？请作者喝杯咖啡</div>
+        <div class="fb-reward-body" id="fb-reward-body">
+          <div class="fb-reward-item" data-pay="alipay">
+            <img src="/reward/alipay-card.png" alt="支付宝赞赏码（点击放大）">
+            <span>支付宝</span>
+          </div>
+          <div class="fb-reward-item" data-pay="wechat">
+            <img src="/reward/wechat-card.png" alt="微信赞赏码（点击放大）">
+            <span>微信</span>
+          </div>
+          <div class="fb-reward-tip">点击二维码放大扫码</div>
+        </div>
+      </div>
+      <div class="fb-foot">反馈将发送到作者邮箱，每天汇总处理一次。</div>
+    </div>
+  </div>
+
+  <!-- 打印广告海报放大层 -->
+  <div id="print-ad-modal" class="print-ad-modal" hidden>
+    <div class="print-ad-mask" data-ad-close="1"></div>
+    <div class="print-ad-card">
+      <button class="print-ad-close" data-ad-close="1" aria-label="关闭">×</button>
+      <img src="/ad/print-ad.jpg" alt="云上印 · 线上打印 5 分/页，满 4.9 元包邮当天发货，彩印黑白同价">
+      <p>微信 / 支付宝扫码下单 · 全国多地次日达</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- 百度统计 / 百度联盟配置与加载脚本（配置见 /site-config.js） -->
+  <script src="/site-config.js"></script>
+  <script src="/site.js" defer></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

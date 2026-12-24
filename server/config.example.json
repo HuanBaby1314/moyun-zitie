@@ -1,0 +1,12 @@
+{
+  "admin_password": "请修改为你的管理密码",
+  "smtp": {
+    "host": "smtp.163.com",
+    "port": 465,
+    "user": "在此填写发件邮箱（如 xxx@163.com）",
+    "password": "在此填写对应邮箱的SMTP授权码",
+    "use_ssl": true
+  },
+  "notify_email": "在此填写收件邮箱（如 xxx@qq.com，可用微信QQ邮箱提醒）",
+  "from_name": "墨韵字帖"
+}
