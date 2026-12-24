@@ -1169,8 +1169,8 @@ body.mode-collection .workspace { overflow: hidden; }
 /* ============ 圣诞轻量主题（全局层恒定，打印/导出硬隔离） ============ */
 .brand-seal { position: relative; }
 .xmas-hat {
-  position: absolute; top: -14px; left: -6px;
-  width: 28px; height: 22px; display: none;
+  position: absolute; top: -16px; left: -8px;
+  width: 32px; height: 26px; display: none;
   transform: rotate(-13deg); pointer-events: none;
   filter: drop-shadow(0 2px 3px rgba(59, 58, 54, .18));
 }
@@ -1239,7 +1239,20 @@ body.exporting .xmas-snow,
 body.exporting .xmas-deco-strip,
 body.exporting .xmas-hat { display: none !important; }
 
-@media (max-width: 1199px) {
+body.festive-on .topbar { border-bottom-color: #e9c9c1; }
+
+@media (max-width: 1439px) {
+  .xmas-deco-item.xmas-deco--sleigh,
+  .xmas-deco-item.xmas-deco--snowman { display: none; }
+}
+@media (max-width: 899px) {
+  .xmas-deco-strip { gap: 0; margin-right: 4px; padding-right: 6px; }
+  .xmas-deco-item { width: 21px; height: 21px; }
+  .xmas-deco-item.xmas-deco--santa { width: 23px; height: 23px; }
+  .xmas-deco-item.xmas-deco--reindeer,
+  .xmas-deco-item.xmas-deco--sock { display: none; }
+}
+@media (max-width: 719px) {
   .xmas-deco-strip { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {

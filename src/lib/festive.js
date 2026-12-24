@@ -107,7 +107,8 @@ function makeSnow() {
   let last = 0;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const density = () => (window.innerWidth < 768 ? 14 : window.innerWidth < 1200 ? 24 : 36);
+  const density = () => (window.innerWidth < 768 ? 18 : window.innerWidth < 1200 ? 28 : 42);
+  const TONES = ['150, 180, 198', '184, 162, 148', '198, 105, 92'];
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -120,11 +121,12 @@ function makeSnow() {
     flakes = Array.from({ length: n }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 1.2 + Math.random() * 2.2,
+      r: 1.8 + Math.random() * 2.2,
       vy: 14 + Math.random() * 22,
       vx: -6 + Math.random() * 12,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.22 + Math.random() * 0.35,
+      alpha: 0.42 + Math.random() * 0.36,
+      tone: TONES[Math.floor(Math.random() * TONES.length)],
     }));
   }
 
@@ -141,13 +143,30 @@ function makeSnow() {
       if (f.y > window.innerHeight + 8) { f.y = -8; f.x = Math.random() * window.innerWidth; }
       if (f.x < -8) f.x = window.innerWidth + 8;
       if (f.x > window.innerWidth + 8) f.x = -8;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-      ctx.fill();
-      ctx.strokeStyle = `rgba(170, 140, 130, ${f.alpha * 0.35})`;
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
+      if (f.r > 2.8) {
+        // 大雪花：细六角枝，旋转缓慢，形态更像雪
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.phase * 0.25);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = k * Math.PI / 3;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * f.r * 1.7, Math.sin(a) * f.r * 1.7);
+        }
+        ctx.strokeStyle = `rgba(${f.tone}, ${f.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${f.tone}, ${f.alpha})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.2)})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
     }
   }
 
