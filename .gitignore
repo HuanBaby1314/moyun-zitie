@@ -38,4 +38,5 @@ research/
 /*.txt
 /*.md
 !build-collection-data.mjs
+!make-xmas-assets.mjs
 !README.md

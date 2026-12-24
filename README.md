@@ -12,6 +12,7 @@
 - **分级合集**：一至六年级古诗、生字、词语、部首等分类内容，默认全选、按需勾选，一键导出 PDF。
 - **输入历史**：主输入与笔顺输入自动保存在浏览器本地，点击即可回填。
 - **反馈与许愿**：可选服务端收集用户建议，并通过邮件定时汇总（见 `server/`）。
+- **圣诞轻量主题**：顶栏圣诞帽、圣诞树/礼物/圣诞袜/麋鹿/雪橇/圣诞老人/雪人装饰与全屏轻雪花；顶栏常驻「节日」开关，支持自动（12/1–12/26）、开启、关闭；打印与导出时自动隔离。
 - **响应式**：手机 / iPad / 桌面三端适配，全局导航与编辑/预览框架保持一致。
 
 ## 技术栈
@@ -46,5 +47,6 @@ npm run preview   # 预览构建结果
 
 ## 数据来源
 
+- 节日插画：[OpenMoji](https://github.com/hfg-gmuend/openmoji)（CC BY-SA 4.0），`public/xmas/` 内为按本站配色重映射后的 SVG，可用 `node make-xmas-assets.mjs` 重新生成
 - 笔顺字形：`hanzi-writer-data`（本地 `public/hanzi-data/`）
 - 分级合集：`public/collection/data.json`，由 `build-collection-data.mjs` 从开源与公有领域资料整理生成（含 `dhjz/hanzi-study`、`pwxcoo/chinese-xinhua` 等 MIT 数据源及蒙学经典节选）

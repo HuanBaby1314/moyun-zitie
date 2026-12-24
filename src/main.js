@@ -2,6 +2,7 @@ import { annotateText, addUserDict } from './lib/pinyin.js';
 import { fetchCharsData, buildStrokePaths, createWriter, computeTransform } from './lib/hanzi.js';
 import { exportPNG, exportPDF } from './lib/export.js';
 import { initCollection, collectionTitle } from './lib/collection.js';
+import { initFestive } from './lib/festive.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -1318,6 +1319,7 @@ bindHistory();
 bindCollectionZoom();
 bindFeedback();
 syncRewardResponsive(true);
+initFestive();
 
 // 渲染完成后自动包裹页面并计算缩放（覆盖普通/每日/笔顺版所有路径）
 ['#pages', '#daily-pages', '#collection-pages'].forEach((sel) => {

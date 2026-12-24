@@ -1150,7 +1150,8 @@ body.mode-collection .workspace { overflow: hidden; }
   [hidden] { display: none !important; }
   .topbar, .panel, .preview-bar, .stroke-view, .daily-intro { display: none !important; }
   .float-dock, .fd-menu, .reward-pop, .reward-lightbox, .fb-modal,
-  .print-ad, .print-ad-block, .print-ad-fab, .print-ad-modal { display: none !important; }
+  .print-ad, .print-ad-block, .print-ad-fab, .print-ad-modal,
+  .xmas-hat, .xmas-deco-strip, .xmas-snow, .btn-festive { display: none !important; }
   .workspace, .preview, .sheet-view, .daily-view,
   .collection-view, .collection-layout, .collection-preview {
     display: block; height: auto; overflow: visible; padding: 0; background: #fff;
@@ -1163,4 +1164,84 @@ body.mode-collection .workspace { overflow: hidden; }
   .a4-page:last-child { page-break-after: auto; break-after: auto; }
   .cell:hover { background: transparent; }
   .daily-cols > .daily-block:first-child { border-right-color: #c4d2d6; }
+}
+
+/* ============ 圣诞轻量主题（全局层恒定，打印/导出硬隔离） ============ */
+.brand-seal { position: relative; }
+.xmas-hat {
+  position: absolute; top: -14px; left: -6px;
+  width: 28px; height: 22px; display: none;
+  transform: rotate(-13deg); pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(59, 58, 54, .18));
+}
+body.festive-on .xmas-hat { display: block; }
+
+.btn-festive { position: relative; }
+.xmas-btn-ico { width: 18px; height: 18px; display: block; }
+body.festive-on .btn-festive {
+  border-color: #c64b3f; background: #fdf6f2; color: #a63e34;
+}
+.xmas-menu {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  min-width: 182px; padding: 8px;
+  background: #fffdf8; border: 1px solid #e7dcd2; border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(59, 48, 40, .14);
+  z-index: 60; text-align: left;
+}
+.xmas-menu[hidden] { display: none !important; }
+.xmas-menu-title {
+  font-size: 12px; font-weight: 700; color: #3b3a36;
+  padding: 4px 8px 8px; border-bottom: 1px solid #efe7dd; margin-bottom: 4px;
+}
+.xmas-menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 10px; border: 0; border-radius: 6px;
+  background: transparent; color: #3b3a36; font-size: 13px; cursor: pointer;
+}
+.xmas-menu button small { font-size: 11px; color: #8c847a; }
+.xmas-menu button:hover { background: #f6efe7; }
+.xmas-menu button.is-selected { background: #fbece8; color: #a63e34; font-weight: 600; }
+.xmas-menu-credit {
+  margin-top: 6px; padding: 6px 8px 2px;
+  border-top: 1px solid #efe7dd; font-size: 10px; color: #9b9288;
+}
+
+.xmas-deco-strip {
+  display: none; align-items: center; gap: 2px;
+  margin-right: 8px; padding-right: 10px;
+  border-right: 1px solid var(--line); pointer-events: none;
+}
+body.festive-on .xmas-deco-strip { display: flex; }
+.xmas-deco-item { width: 24px; height: 24px; opacity: .92; }
+.xmas-deco-item.xmas-deco--santa,
+.xmas-deco-item.xmas-deco--sleigh { width: 27px; height: 27px; }
+.xmas-deco-item.xmas-deco--tree {
+  transform-origin: bottom center; animation: xmas-sway 3.8s ease-in-out infinite;
+}
+.xmas-deco-item.xmas-deco--sleigh {
+  animation: xmas-bob 4.4s ease-in-out infinite;
+}
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes xmas-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.xmas-snow {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 8;
+}
+body:not(.festive-on) .xmas-snow,
+body.exporting .xmas-snow,
+body.exporting .xmas-deco-strip,
+body.exporting .xmas-hat { display: none !important; }
+
+@media (max-width: 1199px) {
+  .xmas-deco-strip { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-deco-item { animation: none !important; }
 }
