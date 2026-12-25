@@ -696,6 +696,71 @@ async function playAllViewWriters() {
   }
 }
 
+// ---------- 模块路由（hash）：切换逻辑单一出口，tab 点击 / 前进后退 / 分享链接共用 ----------
+const VALID_MODES = ['live', 'daily', 'stroke', 'coloring', 'collection'];
+
+function modeFromHash() {
+  const m = decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+  return VALID_MODES.includes(m) ? m : null;
+}
+
+// live 模式保持主站干净 URL（无 hash）；其余写 #/<mode>
+function syncModeHash(mode, push) {
+  if (mode === 'live') {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    return;
+  }
+  const want = '#/' + mode;
+  if (location.hash === want) return;
+  if (push) history.pushState(null, '', want);
+  else history.replaceState(null, '', want);
+}
+
+function setMode(mode, { push = false } = {}) {
+  mode = VALID_MODES.includes(mode) ? mode : 'live';
+  $$('.tab').forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
+  state.mode = mode;
+  const isLive = mode === 'live';
+  const isDaily = mode === 'daily';
+  const isStroke = mode === 'stroke';
+  const isColoring = mode === 'coloring';
+  const isCollection = mode === 'collection';
+  document.body.classList.toggle('mode-collection', isCollection);
+  syncRewardResponsive();
+  $('#sheet-view').hidden = !isLive;
+  $('#daily-view').hidden = !isDaily;
+  $('#stroke-view').hidden = !isStroke;
+  $('#coloring-view').hidden = !isColoring;
+  $('#collection-view').hidden = !isCollection;
+  if (isLive) render();
+  else if (isDaily) renderDaily();
+  else if (isColoring) renderColoring();
+  else if (isCollection) {
+    initCollection().catch((e) => { console.error(e); toast('合集数据加载失败，请刷新重试'); });
+  }
+  syncModeHash(mode, push);
+  requestAnimationFrame(updateFitScale);
+  if (isStroke) {
+    // 首次进入（输入框仍是初始的"永"）时，自动取左侧文字的前 8 个字演示多字
+    const cur = $('#stroke-char-input').value.trim();
+    let initChars;
+    if (!cur || cur === '永') {
+      const fromText = extractChars($('#text-input').value);
+      initChars = fromText.length ? fromText.slice(0, 8).join('') : '永';
+    } else {
+      initChars = cur;
+    }
+    $('#stroke-char-input').value = initChars;
+    loadViewWriters(initChars);
+  }
+}
+
+// 前进 / 后退 / 修改 hash（含分享链接进站后的再次切换）
+window.addEventListener('hashchange', () => {
+  const next = modeFromHash() || 'live';
+  if (next !== state.mode) setMode(next);
+});
+
 // ---------- 事件绑定 ----------
 function bindEvents() {
   $('#text-input').addEventListener('input', scheduleRender);
@@ -818,45 +883,9 @@ function bindEvents() {
     if (e.key === 'Enter') $('#btn-stroke-query').click();
   });
 
-  // 视图切换
+  // 视图切换（hash 路由：/#/daily /#/stroke /#/coloring /#/collection，主站无 hash）
   $$('.tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      $$('.tab').forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      state.mode = tab.dataset.mode;
-      const isLive = state.mode === 'live';
-      const isDaily = state.mode === 'daily';
-      const isStroke = state.mode === 'stroke';
-      const isColoring = state.mode === 'coloring';
-      const isCollection = state.mode === 'collection';
-      document.body.classList.toggle('mode-collection', isCollection);
-      syncRewardResponsive();
-      $('#sheet-view').hidden = !isLive;
-      $('#daily-view').hidden = !isDaily;
-      $('#stroke-view').hidden = !isStroke;
-      $('#coloring-view').hidden = !isColoring;
-      $('#collection-view').hidden = !isCollection;
-      if (isLive) render();
-      else if (isDaily) renderDaily();
-      else if (isColoring) renderColoring();
-      else if (isCollection) {
-        initCollection().catch((e) => { console.error(e); toast('合集数据加载失败，请刷新重试'); });
-      }
-      requestAnimationFrame(updateFitScale);
-      if (isStroke) {
-        // 首次进入（输入框仍是初始的"永"）时，自动取左侧文字的前 8 个字演示多字
-        const cur = $('#stroke-char-input').value.trim();
-        let initChars;
-        if (!cur || cur === '永') {
-          const fromText = extractChars($('#text-input').value);
-          initChars = fromText.length ? fromText.slice(0, 8).join('') : '永';
-        } else {
-          initChars = cur;
-        }
-        $('#stroke-char-input').value = initChars;
-        loadViewWriters(initChars);
-      }
-    });
+    tab.addEventListener('click', () => setMode(tab.dataset.mode, { push: true }));
   });
 
   // 移动端：编辑 / 预览 视图切换
@@ -1402,3 +1431,7 @@ window.addEventListener('resize', () => {
 });
 
 render();
+
+// 分享链接 / 刷新恢复：按 hash 直达对应模块（replaceState，不产生多余历史记录）
+const initialMode = modeFromHash();
+if (initialMode && initialMode !== state.mode) setMode(initialMode);

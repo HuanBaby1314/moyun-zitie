@@ -1311,3 +1311,16 @@ body.festive-on .topbar { border-bottom-color: #e9c9c1; }
 @media (max-width: 640px) {
   .coloring-view { padding: 10px; }
 }
+
+/* ---------- 站内导航与广告位（原 index.html 内联样式迁入） ---------- */
+.zt-ad-block .zt-ad-body { display: flex; justify-content: center; min-height: 0; }
+.zt-links-block .block-head { margin-bottom: 8px; }
+.zt-links-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.75; color: #6b7280; }
+.zt-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.zt-links a { color: #4b5563; font-size: 13px; text-decoration: none; }
+.zt-links a:hover { color: var(--brand); }
+.zt-links-copy { margin-top: 10px; font-size: 11px; line-height: 1.8; color: #9aa3af; }
+.zt-links-copy a { color: #9aa3af; text-decoration: none; }
+.zt-links-copy a:hover { color: var(--brand); }
+.noscript-note { margin: 12px; padding: 12px 16px; border-radius: 10px; background: #fff3f1; border: 1px solid #f0c9c2; color: #8a2a20; font-size: 14px; line-height: 1.7; }
+.noscript-note a { color: #b23a2e; }
