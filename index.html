@@ -315,6 +315,7 @@
             <button class="tab active" data-mode="live">实时预览</button>
             <button class="tab" data-mode="daily">每日一练</button>
             <button class="tab" data-mode="stroke">笔顺学习</button>
+            <button class="tab" data-mode="coloring">识字涂色</button>
             <button class="tab" data-mode="collection">分级合集</button>
           </div>
           <span id="page-info" class="page-info">共 1 页</span>
@@ -365,6 +366,32 @@
             </div>
           </div>
           <div id="stroke-grid" class="stroke-grid"></div>
+        </div>
+
+        <!-- 识字涂色区 -->
+        <div id="coloring-view" class="coloring-view" hidden>
+          <div class="coloring-intro">
+            <h3>识字涂色</h3>
+            <p>每页找出一个目标字并涂上颜色：页面中央为目标大字，四周散布同主题的圆圈字，找到目标字涂色即可。干扰字与目标字来自同一主题（颜色配颜色、反义词配反义词），边玩边认。每个字生成一页，可直接打印。</p>
+            <div class="stroke-query coloring-query">
+              <textarea id="coloring-char-input" placeholder="输入要练习的汉字（每字一页，可多字）" rows="1" spellcheck="false">红黄蓝绿</textarea>
+              <button id="btn-coloring-query" class="btn btn-primary btn-sm">生成涂色页</button>
+              <button id="btn-coloring-shuffle" class="btn btn-ghost btn-sm">打乱布局</button>
+            </div>
+            <div class="coloring-presets" id="coloring-presets">
+              <span class="cp-label">预设主题：</span>
+            </div>
+            <div class="daily-version-bar">
+              <div class="seg" id="coloring-center-style">
+                <button data-value="auto" class="active">中心字自动</button>
+                <button data-value="solid">实心</button>
+                <button data-value="outline">空心涂色</button>
+                <button data-value="disc">圆底</button>
+              </div>
+              <span class="dv-note" id="coloring-note"></span>
+            </div>
+          </div>
+          <div id="coloring-pages" class="pages"></div>
         </div>
 
         <!-- 分级合集：一到六年级，拼音/部首/汉字/古诗/文章/故事 -->

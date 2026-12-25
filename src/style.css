@@ -1148,12 +1148,12 @@ body.mode-collection .workspace { overflow: hidden; }
   .page-fit { width: auto !important; height: auto !important; display: block !important; }
   .page-fit > .a4-page { position: relative !important; transform: none !important; }
   [hidden] { display: none !important; }
-  .topbar, .panel, .preview-bar, .stroke-view, .daily-intro { display: none !important; }
+  .topbar, .panel, .preview-bar, .stroke-view, .daily-intro, .coloring-intro { display: none !important; }
   .float-dock, .fd-menu, .reward-pop, .reward-lightbox, .fb-modal,
   .print-ad, .print-ad-block, .print-ad-fab, .print-ad-modal,
   .xmas-hat, .xmas-deco-strip, .xmas-snow, .btn-festive { display: none !important; }
   .workspace, .preview, .sheet-view, .daily-view,
-  .collection-view, .collection-layout, .collection-preview {
+  .collection-view, .collection-layout, .collection-preview, .coloring-view {
     display: block; height: auto; overflow: visible; padding: 0; background: #fff;
   }
   .collection-bar, .collection-side, .cp-zoom { display: none !important; }
@@ -1257,4 +1257,57 @@ body.festive-on .topbar { border-bottom-color: #e9c9c1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .xmas-deco-item { animation: none !important; }
+}
+
+/* ============ 识字涂色（找字涂色游戏页，黑白打印友好） ============ */
+.coloring-view { padding: 24px; overflow-y: auto; }
+.coloring-intro { max-width: 900px; margin: 0 auto 20px; }
+.coloring-intro h3 { font-family: "STKaiti", "KaiTi", serif; font-size: 20px; color: var(--brand); margin-bottom: 6px; }
+.coloring-intro p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.coloring-query { margin-top: 12px; }
+.coloring-presets { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.coloring-presets .cp-label { font-size: 12px; color: var(--ink-soft); }
+.cp-chip {
+  padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fffdf8; color: var(--ink); font-size: 12px; cursor: pointer;
+}
+.cp-chip:hover { border-color: var(--brand); color: var(--brand); }
+#coloring-note { font-size: 12px; color: var(--ink-soft); }
+
+/* —— A4 涂色页（样式对齐样张：楷体标题 + 中央大字 + 散布圆圈字） —— */
+.coloring-page { overflow: hidden; }
+.cl-title {
+  position: absolute; top: 15mm; left: 0; right: 0;
+  text-align: center; font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 13.5mm; font-weight: 700; letter-spacing: 2.5mm; color: #111;
+}
+.cl-subtitle {
+  position: absolute; top: 36mm; left: 0; right: 0;
+  text-align: center; font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 7.2mm; letter-spacing: 1mm; color: #1a1a1a;
+}
+.cl-center { position: absolute; top: 132mm; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.cl-center .cl-glyph { display: block; }
+.cl-center--solid .cl-glyph,
+.cl-center--outline .cl-glyph { width: 76mm; height: 76mm; }
+.cl-disc {
+  width: 88mm; height: 88mm; border: 1.5mm solid #1c1c1c; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+}
+.cl-disc .cl-glyph { width: 64mm; height: 64mm; }
+.cl-circle {
+  position: absolute; width: 17.5mm; height: 17.5mm;
+  border: 0.55mm solid #1c1c1c; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 10.2mm; color: #1c1c1c; line-height: 1;
+  box-sizing: border-box; user-select: none;
+}
+.cl-page-no {
+  position: absolute; bottom: 6mm; right: 10mm;
+  font-size: 9px; color: #bbb; font-family: Arial, sans-serif;
+}
+
+@media (max-width: 640px) {
+  .coloring-view { padding: 10px; }
 }

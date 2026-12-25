@@ -3,6 +3,7 @@ import { fetchCharsData, buildStrokePaths, createWriter, computeTransform } from
 import { exportPNG, exportPDF } from './lib/export.js';
 import { initCollection, collectionTitle } from './lib/collection.js';
 import { initFestive } from './lib/festive.js';
+import { COLORING_THEMES, renderColoringPages, extractColoringTargets } from './lib/coloring.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -28,6 +29,7 @@ const state = {
   showZhuyin: false,
   showPinyinLine: true,
   showStrokes: false,
+  coloringStyle: 'auto',
   showIndex: true,
   showDashed: true,
   showNumbers: true,
@@ -71,7 +73,7 @@ function scheduleRender() {
 const PAGE_W_MM = 210;
 /** 把页面容器里的 .a4-page 包一层 .page-fit（用于缩放占位），幂等 */
 function wrapPages() {
-  [$('#pages'), $('#daily-pages'), $('#collection-pages')].forEach((container) => {
+  [$('#pages'), $('#daily-pages'), $('#coloring-pages'), $('#collection-pages')].forEach((container) => {
     if (!container) return;
     Array.from(container.children).forEach((child) => {
       if (!child.classList || !child.classList.contains('a4-page')) return;
@@ -89,7 +91,7 @@ function updateFitScale() {
   wrapPages();
   const scales = [];
   // 承载 .pages 的滚动容器（--fit-scale 设在这里，供 .page-fit 继承）
-  [$('#sheet-view'), $('#daily-view'), $('.collection-preview')].forEach((view) => {
+  [$('#sheet-view'), $('#daily-view'), $('#coloring-view'), $('.collection-preview')].forEach((view) => {
     if (!view || view.hidden || !view.offsetParent) return;
     const cs = getComputedStyle(view);
     const avail = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -825,15 +827,18 @@ function bindEvents() {
       const isLive = state.mode === 'live';
       const isDaily = state.mode === 'daily';
       const isStroke = state.mode === 'stroke';
+      const isColoring = state.mode === 'coloring';
       const isCollection = state.mode === 'collection';
       document.body.classList.toggle('mode-collection', isCollection);
       syncRewardResponsive();
       $('#sheet-view').hidden = !isLive;
       $('#daily-view').hidden = !isDaily;
       $('#stroke-view').hidden = !isStroke;
+      $('#coloring-view').hidden = !isColoring;
       $('#collection-view').hidden = !isCollection;
       if (isLive) render();
       else if (isDaily) renderDaily();
+      else if (isColoring) renderColoring();
       else if (isCollection) {
         initCollection().catch((e) => { console.error(e); toast('合集数据加载失败，请刷新重试'); });
       }
@@ -886,10 +891,15 @@ function bindEvents() {
   // 只导出当前可见视图里的 A4 页面（隐藏视图里的页面 html2canvas 会渲染成 0×0）
   const activePages = () => {
     const sel = state.mode === 'collection' ? '#collection-view'
+      : state.mode === 'coloring' ? '#coloring-view'
       : state.mode === 'daily' ? '#daily-view' : '#sheet-view';
     return $$(`${sel} .a4-page`);
   };
-  const exportName = () => state.mode === 'collection' ? collectionTitle() : state.title;
+  const exportName = () => {
+    if (state.mode === 'collection') return collectionTitle();
+    if (state.mode === 'coloring') return '识字涂色字帖';
+    return state.title;
+  };
 
   // 导出（导出期间移除预览缩放，保证原尺寸与清晰度）
   const withOriginalSize = async (fn) => {
@@ -909,7 +919,7 @@ function bindEvents() {
       $$('.mv-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === 'preview'));
     }
     // --fit-scale 是设在 view 上的 inline 变量，CSS 继承覆盖不到，需用 JS 临时归 1
-    const views = [$('#sheet-view'), $('#daily-view'), $('.collection-preview')].filter(Boolean);
+    const views = [$('#sheet-view'), $('#daily-view'), $('#coloring-view'), $('.collection-preview')].filter(Boolean);
     const saved = views.map((v) => v.style.getPropertyValue('--fit-scale'));
     views.forEach((v) => v.style.setProperty('--fit-scale', '1'));
     try { await fn(); }
@@ -1313,16 +1323,69 @@ function bindHistory() {
   renderHistory('stroke');
 }
 
+// ---------- 识字涂色 ----------
+/** 生成/刷新识字涂色页（每字一页；干扰字优先取用户主输入里的其余字） */
+async function renderColoring() {
+  const container = $('#coloring-pages');
+  const targets = extractColoringTargets($('#coloring-char-input').value);
+  if (!targets.length) {
+    container.innerHTML = '<div style="padding:60px;color:#9aa;font-size:14px">请输入要练习的汉字，或点击上方预设主题</div>';
+    $('#page-info').textContent = '共 0 页';
+    return;
+  }
+  const charData = await fetchCharsData(targets);
+  const extraChars = extractColoringTargets($('#text-input').value, 40);
+  await renderColoringPages(targets, {
+    container,
+    centerStyle: state.coloringStyle || 'auto',
+    extraChars,
+    charData,
+  });
+  $('#page-info').textContent = `共 ${targets.length} 页 · 每字一页`;
+  requestAnimationFrame(updateFitScale);
+}
+
+/** 绑定识字涂色控件（预设主题 / 生成 / 打乱 / 中心字样式） */
+function bindColoring() {
+  const presetBox = $('#coloring-presets');
+  COLORING_THEMES.forEach((t) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cp-chip';
+    b.textContent = t.name;
+    b.title = t.chars;
+    b.addEventListener('click', () => {
+      $('#coloring-char-input').value = t.chars;
+      renderColoring();
+    });
+    presetBox.appendChild(b);
+  });
+  $('#btn-coloring-query').addEventListener('click', renderColoring);
+  $('#btn-coloring-shuffle').addEventListener('click', renderColoring);
+  $('#coloring-char-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); renderColoring(); }
+  });
+  $('#coloring-center-style').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-value]');
+    if (!b) return;
+    $$('#coloring-center-style button').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    state.coloringStyle = b.dataset.value;
+    renderColoring();
+  });
+}
+
 // ---------- 启动 ----------
 bindEvents();
 bindHistory();
+bindColoring();
 bindCollectionZoom();
 bindFeedback();
 syncRewardResponsive(true);
 initFestive();
 
-// 渲染完成后自动包裹页面并计算缩放（覆盖普通/每日/笔顺版所有路径）
-['#pages', '#daily-pages', '#collection-pages'].forEach((sel) => {
+// 渲染完成后自动包裹页面并计算缩放（覆盖普通/每日/笔顺/涂色所有路径）
+['#pages', '#daily-pages', '#coloring-pages', '#collection-pages'].forEach((sel) => {
   const el = $(sel);
   if (!el) return;
   const mo = new MutationObserver(() => {
